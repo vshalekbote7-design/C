@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Support Camera</title>
+</head>
+<body>
+
+<h2>Remote Support</h2>
+<p>Please allow camera access for troubleshooting.</p>
+
+<video id="video" autoplay playsinline style="width:100%;max-width:500px;"></video>
+
+<script>
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment" },
+      audio: false
+    });
+
+    document.getElementById("video").srcObject = stream;
+  } catch (e) {
+    alert("Camera permission was denied.");
+  }
+}
+
+startCamera();
+</script>
+
+</body>
+</html>
